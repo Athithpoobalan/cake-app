@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pay for Cake</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:lightyellow;
+text-align:center;
+padding-top:100px;
+}
+
+button{
+background:green;
+color:white;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:darkgreen;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>🎂 Cake Order Form</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name" required><br>
+
+<input type="text" placeholder="Cake Name"><br>
+
+<input type="text" placeholder="Delivery Address"><br>
+
+<h3>Select Payment Method</h3>
+
+<input type="radio" name="payment"> Online Payment (UPI)<br>
+<a href="cake-order.html?">
+<input type="radio" name="payment"> Cash on Delivery<br><br>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</body>
+</html>

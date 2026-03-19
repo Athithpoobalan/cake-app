@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cake Order Form</title>
+
+<style>
+
+body{
+    background: linear-gradient(-45deg, pink, lightyellow, lightblue, peachpuff);
+    background-size: 400% 400%;
+    animation: bgmove 10s infinite;
+    font-family: Arial;
+}
+
+@keyframes bgmove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    color: darkred;
+}
+
+/* logo animation */
+
+.logo{
+    width:150px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-10px);}
+    100%{transform: translateY(0);}
+}
+
+/* form animation */
+
+table{
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+    animation: fadein 2s;
+}
+
+@keyframes fadein{
+    from{
+        opacity:0;
+        transform: scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform: scale(1);
+    }
+}
+
+td{
+    padding: 10px;
+}
+
+input, select{
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+/* button animation */
+
+button{
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+.submitbtn{
+    background-color: green;
+    color: white;
+}
+
+.resetbtn{
+    background-color: red;
+    color: white;
+}
+
+a{
+    text-decoration: none;
+    font-weight: bold;
+    color: blue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<center>
+
+<img src="image.png" class="logo">
+
+<h1>🎂 CAKE ORDER FORM 🎂</h1>
+
+<form>
+
+<table>
+
+<tr>
+<td>NAME</td>
+<td><input type="text" name="name" placeholder="Enter your name"></td>
+</tr>
+
+<tr>
+<td>ADDRESS</td>
+<td><input type="text" name="address" placeholder="Enter your address"></td>
+</tr>
+
+<tr>
+<td>PHONE</td>
+<td><input type="tel" name="phone" placeholder="Enter phone number"></td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<button class="submitbtn" type="submit">Submit</button>
+<button class="resetbtn" type="reset">Refresh</button>
+</td>
+</tr>
+
+</table>
+
+</form>
+
+<br>
+
+<a href="project.html">🏠 Home</a>
+
+</center>
+
+</body>
+</html>

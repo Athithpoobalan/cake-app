@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Athi Cakes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body>
+<div class="navbar">
+<h2>🎂 ATHI CAKES</h2>
+<div class="nav-links">
+     <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+       <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a> 
+    </div>
+ </div>
+<input type="text" class="search" placeholder="Search...">
+<div class="cart">🛒 Total: ₹<span id="total">0</span></div>
+</div>
+
+<div class="container">
+
+<!-- CARD TEMPLATE -->
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+<div class="card-body">
+<h3>Chocolate Cake</h3>
+<p class="price" data-price="500">₹500</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Chocolate Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="vannila.jpg">
+<div class="card-body">
+<h3>Vanilla Cake</h3>
+<p class="price" data-price="300">₹300</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Vanilla Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729">
+<div class="card-body">
+<h3>Strawberry Cake</h3>
+<p class="price" data-price="600">₹600</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Strawberry Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="honey.jpg">
+<div class="card-body">
+<h3>Honey Cake</h3>
+<p class="price" data-price="700">₹700</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Honey Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="black forest.jpg">
+<div class="card-body">
+<h3>Black Forest Cake</h3>
+<p class="price" data-price="800">₹800</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Black Forest Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="plum cake.png">
+<div class="card-body">
+<h3>Plum Cake</h3>
+<p class="price" data-price="600">₹600</p>
+
+<div class="qty-box">
+<button onclick="changeQty(this,-1)">-</button>
+<span class="qty">1</span>
+<button onclick="changeQty(this,1)">+</button>
+</div>
+
+<button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+
+<a class="order-link" href="payment.html?cake=Plum Cake&qty=1">
+<button class="order-btn">Order Now</button>
+</a>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// total
+let total = 0;
+
+// quantity
+function changeQty(btn,val){
+let box = btn.parentElement;
+let qty = box.querySelector(".qty");
+let num = parseInt(qty.innerText);
+
+num += val;
+if(num<1) num=1;
+
+qty.innerText = num;
+
+// update link
+let card = box.parentElement;
+let name = card.querySelector("h3").innerText;
+let link = card.querySelector(".order-link");
+link.href = "payment.html?cake="+name+"&qty="+num;
+}
+
+// add to cart
+function addToCart(btn){
+let card = btn.parentElement;
+let price = parseInt(card.querySelector(".price").dataset.price);
+let qty = parseInt(card.querySelector(".qty").innerText);
+
+total += price * qty;
+
+document.getElementById("total").innerText = total;
+}
+
+// search
+document.querySelector(".search").addEventListener("keyup",function(){
+let val=this.value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display = card.innerText.toLowerCase().includes(val)?"block":"none";
+});
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+
